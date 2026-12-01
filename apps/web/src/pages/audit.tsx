@@ -26,7 +26,7 @@ export function AuditPage() {
           <Empty>Nenhum acesso registrado.</Empty>
         ) : (
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-stone-200 text-xs uppercase tracking-wide text-stone-500">
+            <thead className="border-b border-border text-xs uppercase tracking-wide text-muted">
               <tr>
                 <th className="px-5 py-3 font-medium">Quando</th>
                 <th className="px-5 py-3 font-medium">Quem</th>
@@ -35,16 +35,16 @@ export function AuditPage() {
                 <th className="px-5 py-3 font-medium">Resultado</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-border">
               {events.data?.map((e) => (
-                <tr key={e.id} className={e.outcome === 'denied' ? 'bg-red-50/50' : ''}>
-                  <td className="whitespace-nowrap px-5 py-3 text-stone-600">{formatDateTime(e.at, clinic.timezone)}</td>
+                <tr key={e.id} className={e.outcome === 'denied' ? 'bg-danger-soft/60' : ''}>
+                  <td className="whitespace-nowrap px-5 py-3 text-muted">{formatDateTime(e.at, clinic.timezone)}</td>
                   <td className="px-5 py-3">
                     {e.actorName ?? '—'}
-                    {e.actorRole && <span className="block text-xs text-stone-500">{ROLE_LABEL[e.actorRole]}</span>}
+                    {e.actorRole && <span className="block text-xs text-muted">{ROLE_LABEL[e.actorRole]}</span>}
                   </td>
                   <td className="px-5 py-3">{ACTION[e.action] ?? e.action}</td>
-                  <td className="px-5 py-3 text-stone-600">{patientName(e.patientId)}</td>
+                  <td className="px-5 py-3 text-muted">{patientName(e.patientId)}</td>
                   <td className="px-5 py-3">
                     <Badge color={e.outcome === 'allowed' ? '#2f766c' : '#b91c1c'}>{e.outcome === 'allowed' ? 'Permitido' : 'Negado'}</Badge>
                   </td>

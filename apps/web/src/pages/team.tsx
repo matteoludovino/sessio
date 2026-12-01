@@ -32,21 +32,21 @@ export function TeamPage() {
       )}
       <Card className="overflow-x-auto p-0">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-stone-200 text-xs uppercase tracking-wide text-stone-500">
+          <thead className="border-b border-border text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-5 py-3 font-medium">Nome</th>
               <th className="px-5 py-3 font-medium">Papel</th>
               <th className="px-5 py-3 font-medium">Situação</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-100">
+          <tbody className="divide-y divide-border">
             {staff.data?.map((m) => (
               <tr key={m.id}>
                 <td className="px-5 py-3">
-                  <p className="font-medium text-stone-900">
-                    {m.name} {m.id === user.id && <span className="font-normal text-stone-500">(você)</span>}
+                  <p className="font-medium text-foreground">
+                    {m.name} {m.id === user.id && <span className="font-normal text-muted">(você)</span>}
                   </p>
-                  <p className="text-xs text-stone-500">{m.email}</p>
+                  <p className="text-xs text-muted">{m.email}</p>
                 </td>
                 <td className="px-5 py-3">
                   {owner && m.id !== user.id ? (
@@ -76,7 +76,7 @@ export function TeamPage() {
           </tbody>
         </table>
       </Card>
-      <p className="mt-3 text-xs text-stone-500">Desativar encerra as sessões abertas da pessoa na hora. A clínica sempre mantém pelo menos uma proprietária(o).</p>
+      <p className="mt-3 text-xs text-muted">Desativar encerra as sessões abertas da pessoa na hora. A clínica sempre mantém pelo menos uma proprietária(o).</p>
       <Dialog open={inviting} onClose={() => setInviting(false)} title="Convidar para a equipe">
         <InviteForm
           onSent={(email) => {

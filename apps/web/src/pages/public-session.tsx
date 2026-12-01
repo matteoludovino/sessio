@@ -23,7 +23,7 @@ interface PublicSession {
 
 const Shell = ({ children }: { children: ReactNode }) => (
   <main className="flex min-h-screen items-start justify-center px-4 py-12 sm:items-center">
-    <div className="w-full max-w-md rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">{children}</div>
+    <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-sm">{children}</div>
   </main>
 );
 
@@ -42,13 +42,13 @@ export function PublicSessionPage() {
     },
   });
 
-  if (session.isPending) return <Shell><p className="text-sm text-stone-500">Carregando…</p></Shell>;
+  if (session.isPending) return <Shell><p className="text-sm text-muted">Carregando…</p></Shell>;
   if (session.error) {
     const gone = session.error instanceof ApiError && [400, 401, 403, 404, 410].includes(session.error.status);
     return (
       <Shell>
-        <h1 className="text-lg font-semibold text-stone-900">Link indisponível</h1>
-        <p className="mt-2 text-sm text-stone-600">
+        <h1 className="text-lg font-semibold text-foreground">Link indisponível</h1>
+        <p className="mt-2 text-sm text-muted">
           {gone ? 'Este link não é mais válido: o horário pode ter mudado ou a sessão já passou. Fale com a clínica se precisar.' : session.error.message}
         </p>
       </Shell>
@@ -60,14 +60,14 @@ export function PublicSessionPage() {
 
   return (
     <Shell>
-      <p className="text-sm font-medium text-brand-700">{s.clinicName}</p>
-      <h1 className="mt-1 text-xl font-semibold text-stone-900">Seu horário</h1>
-      <div className="mt-5 rounded-xl bg-stone-50 p-4">
-        <p className="text-lg font-semibold text-stone-900 first-letter:uppercase">{fmt({ weekday: 'long', day: 'numeric', month: 'long' })}</p>
-        <p className="text-stone-700">
+      <p className="text-sm font-medium text-primary">{s.clinicName}</p>
+      <h1 className="mt-1 text-xl font-semibold text-foreground">Seu horário</h1>
+      <div className="mt-5 rounded-xl bg-surface-muted p-4">
+        <p className="text-lg font-semibold text-foreground first-letter:uppercase">{fmt({ weekday: 'long', day: 'numeric', month: 'long' })}</p>
+        <p className="text-foreground">
           {fmt({ hour: '2-digit', minute: '2-digit' })} às {end}
         </p>
-        <p className="mt-2 text-sm text-stone-600">
+        <p className="mt-2 text-sm text-muted">
           Com {s.psychologistName} · {s.mode === 'online' ? MODE_LABEL.online : `${MODE_LABEL.in_person}${s.roomName ? `, ${s.roomName}` : ''}`}
         </p>
       </div>

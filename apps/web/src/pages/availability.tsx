@@ -66,21 +66,21 @@ function WorkingHours({ psychologistId }: { psychologistId: string }) {
 
   return (
     <Card>
-      <h2 className="mb-4 font-semibold text-stone-900">Horário semanal</h2>
-      <div className="divide-y divide-stone-100">
+      <h2 className="mb-4 font-semibold text-foreground">Horário semanal</h2>
+      <div className="divide-y divide-border">
         {WEEK.map((weekday) => {
           const day = ranges.filter((r) => r.weekday === weekday);
           return (
             <div key={weekday} className="flex flex-wrap items-start gap-3 py-3">
-              <span className="w-20 pt-2 text-sm font-medium text-stone-700">{WEEKDAYS[weekday]}</span>
+              <span className="w-20 pt-2 text-sm font-medium text-foreground">{WEEKDAYS[weekday]}</span>
               <div className="flex flex-1 flex-col gap-2">
-                {day.length === 0 && <span className="pt-2 text-sm text-stone-400">Não atende</span>}
+                {day.length === 0 && <span className="pt-2 text-sm text-subtle">Não atende</span>}
                 {day.map((r, i) => (
                   <div key={i} className="flex items-center gap-2">
                     <Input aria-label="Início" type="time" step={900} className="w-28" value={r.start} onChange={(e) => replace(r, { start: e.target.value })} />
-                    <span className="text-stone-400">até</span>
+                    <span className="text-subtle">até</span>
                     <Input aria-label="Fim" type="time" step={900} className="w-28" value={r.end} onChange={(e) => replace(r, { end: e.target.value })} />
-                    <button className="rounded p-1 text-stone-400 hover:bg-stone-100 hover:text-red-700" aria-label="Remover intervalo" onClick={() => edit(ranges.filter((x) => x !== r))}>
+                    <button className="rounded p-1 text-subtle hover:bg-surface-muted hover:text-danger" aria-label="Remover intervalo" onClick={() => edit(ranges.filter((x) => x !== r))}>
                       ✕
                     </button>
                   </div>
@@ -125,7 +125,7 @@ function TimeOffList({ psychologistId }: { psychologistId: string }) {
 
   return (
     <Card>
-      <h2 className="mb-4 font-semibold text-stone-900">Ausências e férias</h2>
+      <h2 className="mb-4 font-semibold text-foreground">Ausências e férias</h2>
       <form
         key={round}
         className="grid gap-3 sm:grid-cols-2"
@@ -151,13 +151,13 @@ function TimeOffList({ psychologistId }: { psychologistId: string }) {
           </Button>
         </div>
       </form>
-      <ul className="mt-5 divide-y divide-stone-100 text-sm">
+      <ul className="mt-5 divide-y divide-border text-sm">
         {list.data?.length === 0 && <Empty>Nenhuma ausência futura.</Empty>}
         {list.data?.map((t) => (
           <li key={t.id} className="flex items-center justify-between gap-3 py-2">
             <span>
               {formatDateTime(t.startsAt, tz)} → {formatDateTime(t.endsAt, tz)}
-              {t.reason && <span className="text-stone-500"> · {t.reason}</span>}
+              {t.reason && <span className="text-muted"> · {t.reason}</span>}
             </span>
             <Button variant="ghost" className="text-xs" busy={remove.isPending && remove.variables === t.id} onClick={() => remove.mutate(t.id)}>
               Remover

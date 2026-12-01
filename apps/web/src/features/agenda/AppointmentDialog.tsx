@@ -63,25 +63,25 @@ function Panel({ entry, onDone }: { entry: CalendarEntry; onDone: (message: stri
       <div className="space-y-2">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <Link to={`/pacientes/${entry.patientId}`} className="text-base font-semibold text-stone-900 hover:underline">
+            <Link to={`/pacientes/${entry.patientId}`} className="text-base font-semibold text-foreground hover:underline">
               {entry.patientName}
             </Link>
-            <p className="text-stone-500">{entry.sessionTypeName}</p>
+            <p className="text-muted">{entry.sessionTypeName}</p>
           </div>
           <Badge color={STATUS_COLOR[entry.status]}>{STATUS_LABEL[entry.status]}</Badge>
         </div>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-stone-700">
-          <dt className="text-stone-500">Quando</dt>
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-foreground">
+          <dt className="text-muted">Quando</dt>
           <dd>
             {formatDateTime(entry.startsAt, tz)} – {formatTime(entry.endsAt, tz)}
           </dd>
-          <dt className="text-stone-500">Com</dt>
+          <dt className="text-muted">Com</dt>
           <dd>{entry.psychologistName}</dd>
-          <dt className="text-stone-500">Onde</dt>
+          <dt className="text-muted">Onde</dt>
           <dd>{entry.mode === 'online' ? MODE_LABEL.online : `${MODE_LABEL.in_person} · ${entry.roomName}`}</dd>
           {entry.seriesId && (
             <>
-              <dt className="text-stone-500">Série</dt>
+              <dt className="text-muted">Série</dt>
               <dd>Sessão recorrente</dd>
             </>
           )}
@@ -96,7 +96,7 @@ function Panel({ entry, onDone }: { entry: CalendarEntry; onDone: (message: stri
       )}
 
       {step === 'view' && active && (
-        <div className="flex flex-wrap gap-2 border-t border-stone-100 pt-4">
+        <div className="flex flex-wrap gap-2 border-t border-border pt-4">
           {upcoming ? (
             <>
               {entry.status === 'scheduled' && (
@@ -123,11 +123,11 @@ function Panel({ entry, onDone }: { entry: CalendarEntry; onDone: (message: stri
           )}
         </div>
       )}
-      {step === 'view' && !active && <p className="border-t border-stone-100 pt-4 text-stone-500">Sessão encerrada: nada mais a fazer aqui.</p>}
+      {step === 'view' && !active && <p className="border-t border-border pt-4 text-muted">Sessão encerrada: nada mais a fazer aqui.</p>}
 
       {step !== 'view' && (
         <form
-          className="space-y-4 border-t border-stone-100 pt-4"
+          className="space-y-4 border-t border-border pt-4"
           onSubmit={(e) => {
             e.preventDefault();
             action.mutate(step);
@@ -158,10 +158,10 @@ function Panel({ entry, onDone }: { entry: CalendarEntry; onDone: (message: stri
           )}
           {entry.seriesId && (
             <fieldset className="flex gap-4">
-              <legend className="mb-1 text-sm font-medium text-stone-700">Aplicar a</legend>
+              <legend className="mb-1 text-sm font-medium text-foreground">Aplicar a</legend>
               {(['this', 'following'] as const).map((s) => (
                 <label key={s} className="flex items-center gap-2">
-                  <input type="radio" name="scope" className="accent-brand-600" checked={scope === s} onChange={() => setScope(s)} />
+                  <input type="radio" name="scope" className="accent-primary" checked={scope === s} onChange={() => setScope(s)} />
                   {s === 'this' ? 'Só esta sessão' : 'Esta e as seguintes'}
                 </label>
               ))}

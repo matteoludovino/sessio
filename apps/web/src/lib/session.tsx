@@ -44,8 +44,8 @@ export function useRefreshSession() {
 export function RequireSession({ children }: { children: ReactNode }) {
   const { data, isPending, error } = useSessionQuery();
   const location = useLocation();
-  if (isPending) return <p className="p-10 text-center text-sm text-stone-500">Carregando…</p>;
-  if (error) return <p className="p-10 text-center text-sm text-red-700">Não foi possível falar com o servidor.</p>;
+  if (isPending) return <p className="p-10 text-center text-sm text-muted">Carregando…</p>;
+  if (error) return <p className="p-10 text-center text-sm text-danger">Não foi possível falar com o servidor.</p>;
   if (!data) return <Navigate to="/entrar" replace state={{ from: location.pathname }} />;
   return <SessionContext value={data}>{children}</SessionContext>;
 }

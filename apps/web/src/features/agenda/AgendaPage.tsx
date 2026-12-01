@@ -127,8 +127,8 @@ export function AgendaPage() {
             </option>
           ))}
         </Select>
-        <label className="flex items-center gap-2 text-sm text-stone-600">
-          <input type="checkbox" checked={showCancelled} onChange={(e) => setShowCancelled(e.target.checked)} className="accent-brand-600" />
+        <label className="flex items-center gap-2 text-sm text-muted">
+          <input type="checkbox" checked={showCancelled} onChange={(e) => setShowCancelled(e.target.checked)} className="accent-primary" />
           Mostrar canceladas
         </label>
         <Legend />
@@ -152,7 +152,7 @@ export function AgendaPage() {
         </div>
       )}
 
-      <div className="rounded-2xl border border-stone-200 bg-white p-3 shadow-xs md:p-4">
+      <div className="rounded-2xl border border-border bg-surface p-3 shadow-xs md:p-4">
         <FullCalendar
           plugins={[timeGridPlugin, interactionPlugin, luxonPlugin]}
           locale={ptBr}
@@ -253,7 +253,7 @@ function EventBody({ arg }: { arg: EventContentArg }) {
 function Legend() {
   const items: Status[] = ['scheduled', 'confirmed', 'completed', 'no_show'];
   return (
-    <div className="ml-auto hidden flex-wrap gap-3 text-xs text-stone-500 lg:flex">
+    <div className="ml-auto hidden flex-wrap gap-3 text-xs text-muted lg:flex">
       {items.map((s) => (
         <span key={s} className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-sm" style={{ background: STATUS_COLOR[s] }} />
@@ -261,7 +261,7 @@ function Legend() {
         </span>
       ))}
       <span className="flex items-center gap-1.5">
-        <span className="size-2.5 rounded-sm bg-stone-200" />
+        <span className="size-2.5 rounded-sm bg-border-strong" />
         Ocupado (colega)
       </span>
     </div>

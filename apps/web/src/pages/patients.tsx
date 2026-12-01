@@ -30,8 +30,8 @@ export function PatientsPage() {
       <PageHeader title="Pacientes" description={frontDesk ? 'Todos os pacientes da clínica' : 'Seus pacientes'} actions={<Button onClick={() => setCreating(true)}>Novo paciente</Button>} />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <Input aria-label="Buscar" placeholder="Buscar por nome, e-mail ou telefone" className="max-w-sm" value={q} onChange={(e) => setQ(e.target.value)} />
-        <label className="flex items-center gap-2 text-sm text-stone-600">
-          <input type="checkbox" className="accent-brand-600" checked={archived} onChange={(e) => setArchived(e.target.checked)} />
+        <label className="flex items-center gap-2 text-sm text-muted">
+          <input type="checkbox" className="accent-primary" checked={archived} onChange={(e) => setArchived(e.target.checked)} />
           Incluir arquivados
         </label>
       </div>
@@ -40,7 +40,7 @@ export function PatientsPage() {
           <Empty>Nenhum paciente encontrado.</Empty>
         ) : (
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-stone-200 text-xs uppercase tracking-wide text-stone-500">
+            <thead className="border-b border-border text-xs uppercase tracking-wide text-muted">
               <tr>
                 <th className="px-5 py-3 font-medium">Nome</th>
                 <th className="px-5 py-3 font-medium">Contato</th>
@@ -48,16 +48,16 @@ export function PatientsPage() {
                 <th className="px-5 py-3 font-medium" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-border">
               {patients.data?.map((p) => (
-                <tr key={p.id} className="hover:bg-stone-50">
+                <tr key={p.id} className="hover:bg-surface-muted">
                   <td className="px-5 py-3">
-                    <Link to={`/pacientes/${p.id}`} className="font-medium text-stone-900 hover:underline">
+                    <Link to={`/pacientes/${p.id}`} className="font-medium text-foreground hover:underline">
                       {p.name}
                     </Link>
                   </td>
-                  <td className="px-5 py-3 text-stone-600">{[p.email, p.phone].filter(Boolean).join(' · ') || '—'}</td>
-                  {frontDesk && <td className="px-5 py-3 text-stone-600">{nameOf(p.psychologistId)}</td>}
+                  <td className="px-5 py-3 text-muted">{[p.email, p.phone].filter(Boolean).join(' · ') || '—'}</td>
+                  {frontDesk && <td className="px-5 py-3 text-muted">{nameOf(p.psychologistId)}</td>}
                   <td className="px-5 py-3 text-right">{!p.active && <Badge>Arquivado</Badge>}</td>
                 </tr>
               ))}
@@ -135,14 +135,14 @@ export function PatientDetailPage() {
   const archive = useMutation({ mutationFn: (active: boolean) => api.patch(`/patients/${id}`, { active }) });
 
   if (patient.error) return <Alert>{patient.error.message}</Alert>;
-  if (!patient.data) return <p className="text-sm text-stone-500">Carregando…</p>;
+  if (!patient.data) return <p className="text-sm text-muted">Carregando…</p>;
   const p = patient.data;
   const isAuthor = user.role === 'psychologist' && p.psychologistId === user.id;
 
   return (
     <>
       <p className="mb-2 text-sm">
-        <Link to="/pacientes" className="text-stone-500 hover:underline">
+        <Link to="/pacientes" className="text-muted hover:underline">
           ← Pacientes
         </Link>
       </p>
@@ -165,14 +165,14 @@ export function PatientDetailPage() {
       />
       <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
         <Card>
-          <h2 className="mb-3 font-semibold text-stone-900">Sessões (últimos e próximos 30 dias)</h2>
+          <h2 className="mb-3 font-semibold text-foreground">Sessões (últimos e próximos 30 dias)</h2>
           {sessions.data?.length === 0 && <Empty>Nenhuma sessão no período.</Empty>}
-          <ul className="divide-y divide-stone-100 text-sm">
+          <ul className="divide-y divide-border text-sm">
             {sessions.data?.map((s) => (
               <li key={s.id} className="flex items-center justify-between gap-3 py-2">
                 <span>
                   {formatDateTime(s.startsAt, clinic.timezone)}
-                  <span className="text-stone-500"> · {s.mode === 'online' ? MODE_LABEL.online : s.roomName}</span>
+                  <span className="text-muted"> · {s.mode === 'online' ? MODE_LABEL.online : s.roomName}</span>
                 </span>
                 <Badge color={STATUS_COLOR[s.status]}>{STATUS_LABEL[s.status]}</Badge>
               </li>
@@ -183,8 +183,8 @@ export function PatientDetailPage() {
           <Notes patientId={p.id} sessions={sessions.data ?? []} />
         ) : (
           <Card>
-            <h2 className="font-semibold text-stone-900">Prontuário</h2>
-            <p className="mt-2 text-sm text-stone-500">
+            <h2 className="font-semibold text-foreground">Prontuário</h2>
+            <p className="mt-2 text-sm text-muted">
               Restrito à psicóloga(o) responsável. Nem a recepção nem a proprietária da clínica têm acesso, e tentativas ficam registradas na auditoria.
             </p>
           </Card>
@@ -220,8 +220,8 @@ function Notes({ patientId, sessions }: { patientId: string; sessions: CalendarE
 
   return (
     <Card>
-      <h2 className="font-semibold text-stone-900">Prontuário</h2>
-      <p className="mt-1 text-xs text-stone-500">Cifrado no banco e visível só para você. Registros não são editados nem apagados: correções entram como adendo.</p>
+      <h2 className="font-semibold text-foreground">Prontuário</h2>
+      <p className="mt-1 text-xs text-muted">Cifrado no banco e visível só para você. Registros não são editados nem apagados: correções entram como adendo.</p>
       <form
         key={saved}
         className="mt-4 space-y-3"
@@ -267,21 +267,21 @@ function Notes({ patientId, sessions }: { patientId: string; sessions: CalendarE
         {notes.error && <Alert>{notes.error.message}</Alert>}
         {notes.data?.length === 0 && <Empty>Nenhum registro ainda.</Empty>}
         {originals.map((n) => (
-          <article key={n.id} className="rounded-xl border border-stone-200 p-4">
-            <header className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
+          <article key={n.id} className="rounded-xl border border-border p-4">
+            <header className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
               <span>
                 {formatDateTime(n.createdAt, tz)}
                 {sessionLabel(n.appointmentId) && ` · ${sessionLabel(n.appointmentId)}`}
               </span>
-              <button className="underline hover:text-stone-800" onClick={() => setAmending(n)}>
+              <button className="underline hover:text-foreground" onClick={() => setAmending(n)}>
                 Adicionar adendo
               </button>
             </header>
-            <p className="whitespace-pre-wrap text-sm text-stone-800">{n.content}</p>
+            <p className="whitespace-pre-wrap text-sm text-foreground">{n.content}</p>
             {amendmentsOf(n.id).map((a) => (
-              <div key={a.id} className="mt-3 border-l-2 border-brand-100 pl-3">
-                <p className="text-xs text-stone-500">Adendo · {formatDateTime(a.createdAt, tz)}</p>
-                <p className="whitespace-pre-wrap text-sm text-stone-800">{a.content}</p>
+              <div key={a.id} className="mt-3 border-l-2 border-primary-soft pl-3">
+                <p className="text-xs text-muted">Adendo · {formatDateTime(a.createdAt, tz)}</p>
+                <p className="whitespace-pre-wrap text-sm text-foreground">{a.content}</p>
               </div>
             ))}
           </article>

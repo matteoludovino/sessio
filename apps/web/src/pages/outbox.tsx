@@ -27,15 +27,15 @@ export function OutboxPage() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
           <Card className="p-0">
-            <ul className="divide-y divide-stone-100">
+            <ul className="divide-y divide-border">
               {sent.data?.map((n) => (
                 <li key={n.id}>
-                  <button onClick={() => setOpenId(n.id)} className={`w-full px-5 py-3 text-left text-sm hover:bg-stone-50 ${open?.id === n.id ? 'bg-brand-50' : ''}`}>
+                  <button onClick={() => setOpenId(n.id)} className={`w-full px-5 py-3 text-left text-sm hover:bg-surface-muted ${open?.id === n.id ? 'bg-primary-soft' : ''}`}>
                     <span className="flex items-center justify-between gap-3">
-                      <span className="truncate font-medium text-stone-900">{n.subject}</span>
+                      <span className="truncate font-medium text-foreground">{n.subject}</span>
                       <Badge>{KIND[n.kind]}</Badge>
                     </span>
-                    <span className="mt-0.5 block truncate text-xs text-stone-500">
+                    <span className="mt-0.5 block truncate text-xs text-muted">
                       {n.recipient} · {formatDateTime(n.sentAt, clinic.timezone)}
                     </span>
                   </button>
@@ -45,9 +45,9 @@ export function OutboxPage() {
           </Card>
           {open && (
             <Card className="flex min-h-96 flex-col p-0">
-              <div className="border-b border-stone-200 px-5 py-3 text-sm">
-                <p className="font-medium text-stone-900">{open.subject}</p>
-                <p className="text-xs text-stone-500">Para {open.recipient}</p>
+              <div className="border-b border-border px-5 py-3 text-sm">
+                <p className="font-medium text-foreground">{open.subject}</p>
+                <p className="text-xs text-muted">Para {open.recipient}</p>
               </div>
               {open.html ? (
                 <iframe title="Conteúdo do e-mail" sandbox="allow-popups allow-popups-to-escape-sandbox" srcDoc={preview(open.html)} className="w-full flex-1 rounded-b-2xl" />

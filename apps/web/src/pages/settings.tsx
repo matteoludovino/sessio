@@ -32,7 +32,7 @@ function ClinicSettings() {
   });
   return (
     <Card>
-      <h2 className="mb-4 font-semibold text-stone-900">Clínica</h2>
+      <h2 className="mb-4 font-semibold text-foreground">Clínica</h2>
       <form
         className="space-y-4"
         onSubmit={(e) => {
@@ -89,11 +89,11 @@ function Rooms() {
   const update = useMutation({ mutationFn: ({ id, ...body }: { id: string; active?: boolean; name?: string }) => api.patch(`/rooms/${id}`, body) });
   return (
     <Card>
-      <h2 className="mb-4 font-semibold text-stone-900">Salas</h2>
-      <ul className="divide-y divide-stone-100 text-sm">
+      <h2 className="mb-4 font-semibold text-foreground">Salas</h2>
+      <ul className="divide-y divide-border text-sm">
         {rooms.data?.map((r) => (
           <li key={r.id} className="flex items-center justify-between gap-3 py-2">
-            <span className={r.active ? '' : 'text-stone-400'}>{r.name}</span>
+            <span className={r.active ? '' : 'text-subtle'}>{r.name}</span>
             <span className="flex items-center gap-2">
               {!r.active && <Badge>Inativa</Badge>}
               <Button variant="ghost" className="py-1 text-xs" onClick={() => update.mutate({ id: r.id, active: !r.active })}>
@@ -131,12 +131,12 @@ function SessionTypes() {
   const update = useMutation({ mutationFn: ({ id, ...body }: { id: string; active?: boolean }) => api.patch(`/session-types/${id}`, body) });
   return (
     <Card>
-      <h2 className="mb-4 font-semibold text-stone-900">Tipos de sessão</h2>
-      <ul className="divide-y divide-stone-100 text-sm">
+      <h2 className="mb-4 font-semibold text-foreground">Tipos de sessão</h2>
+      <ul className="divide-y divide-border text-sm">
         {types.data?.map((t) => (
           <li key={t.id} className="flex items-center justify-between gap-3 py-2">
-            <span className={t.active ? '' : 'text-stone-400'}>
-              {t.name} <span className="text-stone-500">· {t.durationMinutes} min</span>
+            <span className={t.active ? '' : 'text-subtle'}>
+              {t.name} <span className="text-muted">· {t.durationMinutes} min</span>
             </span>
             <span className="flex items-center gap-2">
               {!t.active && <Badge>Inativo</Badge>}

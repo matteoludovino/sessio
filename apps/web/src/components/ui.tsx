@@ -11,11 +11,11 @@ export function Button({ variant = 'primary', busy, className, children, disable
       {...props}
       disabled={disabled || busy}
       className={cx(
-        'inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-50',
-        variant === 'primary' && 'bg-brand-600 text-white hover:bg-brand-700',
-        variant === 'secondary' && 'border border-stone-300 bg-white text-stone-700 hover:bg-stone-50',
-        variant === 'danger' && 'border border-red-200 bg-white text-red-700 hover:bg-red-50',
-        variant === 'ghost' && 'text-stone-600 hover:bg-stone-100',
+        'inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50',
+        variant === 'primary' && 'bg-primary text-primary-foreground hover:bg-primary-hover',
+        variant === 'secondary' && 'border border-border-strong bg-surface text-foreground hover:bg-surface-muted',
+        variant === 'danger' && 'border border-danger-border bg-surface text-danger hover:bg-danger-soft',
+        variant === 'ghost' && 'text-muted hover:bg-surface-muted',
         className,
       )}
     >
@@ -24,18 +24,18 @@ export function Button({ variant = 'primary', busy, className, children, disable
   );
 }
 
-const control = 'rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 disabled:bg-stone-100';
+const control = 'rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm shadow-xs focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:bg-surface-muted';
 
 /** A labelled control: the label is tied to the input by id (clickable, read by screen readers). */
 export function Field({ label, hint, children }: { label: string; hint?: string; children: (id: string) => ReactNode }) {
   const id = useId();
   return (
     <div className="space-y-1">
-      <label htmlFor={id} className="block text-sm font-medium text-stone-700">
+      <label htmlFor={id} className="block text-sm font-medium text-foreground">
         {label}
       </label>
       {children(id)}
-      {hint && <p className="text-xs text-stone-500">{hint}</p>}
+      {hint && <p className="text-xs text-muted">{hint}</p>}
     </div>
   );
 }
@@ -60,13 +60,13 @@ export function Dialog({ open, onClose, title, children, wide }: { open: boolean
     <dialog
       ref={ref}
       onClose={onClose}
-      className={cx('m-auto w-full rounded-2xl p-0 shadow-xl backdrop:bg-stone-900/40', wide ? 'max-w-2xl' : 'max-w-lg')}
+      className={cx('m-auto w-full rounded-2xl p-0 shadow-xl backdrop:bg-charcoal/50', wide ? 'max-w-2xl' : 'max-w-lg')}
     >
       {open && (
         <div className="p-6">
           <div className="mb-4 flex items-start justify-between gap-4">
-            <h2 className="text-lg font-semibold text-stone-900">{title}</h2>
-            <button onClick={onClose} className="rounded p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700" aria-label="Fechar">
+            <h2 className="text-lg font-semibold text-foreground">{title}</h2>
+            <button onClick={onClose} className="rounded p-1 text-subtle hover:bg-surface-muted hover:text-foreground" aria-label="Fechar">
               ✕
             </button>
           </div>
@@ -83,10 +83,10 @@ export function Alert({ tone = 'error', children }: { tone?: 'error' | 'warning'
       role={tone === 'error' ? 'alert' : 'status'}
       className={cx(
         'rounded-lg border px-3 py-2 text-sm',
-        tone === 'error' && 'border-red-200 bg-red-50 text-red-800',
-        tone === 'warning' && 'border-amber-200 bg-amber-50 text-amber-900',
-        tone === 'info' && 'border-sky-200 bg-sky-50 text-sky-900',
-        tone === 'success' && 'border-emerald-200 bg-emerald-50 text-emerald-900',
+        tone === 'error' && 'border-danger-border bg-danger-soft text-danger',
+        tone === 'warning' && 'border-warning-border bg-warning-soft text-warning',
+        tone === 'info' && 'border-info-border bg-info-soft text-info',
+        tone === 'success' && 'border-success-border bg-success-soft text-success',
       )}
     >
       {children}
@@ -110,7 +110,7 @@ export function ConflictList({ conflicts, timeZone }: { conflicts: Conflict[]; t
   return (
     <ul className="mt-2 space-y-1 text-sm">
       {conflicts.map((c, i) => (
-        <li key={i} className="flex justify-between gap-3 rounded bg-white/60 px-2 py-1">
+        <li key={i} className="flex justify-between gap-3 rounded bg-surface/60 px-2 py-1">
           <span>{fmt.format(new Date(c.startsAt))}</span>
           <span className="font-medium">{REASON[c.reason] ?? c.reason}</span>
         </li>
@@ -123,8 +123,8 @@ export function PageHeader({ title, description, actions }: { title: string; des
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-semibold text-stone-900">{title}</h1>
-        {description && <p className="mt-1 text-sm text-stone-500">{description}</p>}
+        <h1 className="text-2xl font-semibold text-foreground">{title}</h1>
+        {description && <p className="mt-1 text-sm text-muted">{description}</p>}
       </div>
       {actions}
     </div>
@@ -132,16 +132,16 @@ export function PageHeader({ title, description, actions }: { title: string; des
 }
 
 export const Card = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <div className={cx('rounded-2xl border border-stone-200 bg-white p-5 shadow-xs', className)}>{children}</div>
+  <div className={cx('rounded-2xl border border-border bg-surface p-5 shadow-xs', className)}>{children}</div>
 );
 
 export function Badge({ children, color }: { children: ReactNode; color?: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-700">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-muted px-2 py-0.5 text-xs font-medium text-foreground">
       {color && <span className="size-2 rounded-full" style={{ background: color }} />}
       {children}
     </span>
   );
 }
 
-export const Empty = ({ children }: { children: ReactNode }) => <p className="py-8 text-center text-sm text-stone-500">{children}</p>;
+export const Empty = ({ children }: { children: ReactNode }) => <p className="py-8 text-center text-sm text-muted">{children}</p>;

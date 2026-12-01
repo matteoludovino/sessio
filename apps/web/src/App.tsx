@@ -22,7 +22,7 @@ export const router = createBrowserRouter([
         <Layout />
       </RequireSession>
     ),
-    hydrateFallbackElement: <p className="p-10 text-center text-sm text-stone-500">Carregando…</p>,
+    hydrateFallbackElement: <p className="p-10 text-center text-sm text-muted">Carregando…</p>,
     children: [
       { index: true, element: <Navigate to="/agenda" replace /> },
       // FullCalendar is most of the bundle: loaded only once someone opens the agenda.

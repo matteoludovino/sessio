@@ -10,11 +10,11 @@ function AuthShell({ title, subtitle, children }: { title: string; subtitle?: st
     <main className="flex min-h-screen items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <p className="text-2xl font-bold tracking-tight text-brand-700">Sessio</p>
-          <h1 className="mt-4 text-xl font-semibold text-stone-900">{title}</h1>
-          {subtitle && <p className="mt-1 text-sm text-stone-500">{subtitle}</p>}
+          <p className="text-2xl font-bold tracking-tight text-primary">Sessio</p>
+          <h1 className="mt-4 text-xl font-semibold text-foreground">{title}</h1>
+          {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
         </div>
-        <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">{children}</div>
+        <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm">{children}</div>
       </div>
     </main>
   );
@@ -32,19 +32,19 @@ const DEMO_ACCOUNTS = [
 
 function DemoAccounts({ busy, onPick }: { busy: boolean; onPick: (email: string) => void }) {
   return (
-    <div className="mt-6 border-t border-stone-200 pt-5">
-      <p className="text-sm font-medium text-stone-800">Demonstração: entre com um clique</p>
-      <p className="mt-0.5 text-xs text-stone-500">Dados fictícios, que voltam ao estado inicial toda madrugada.</p>
+    <div className="mt-6 border-t border-border pt-5">
+      <p className="text-sm font-medium text-foreground">Demonstração: entre com um clique</p>
+      <p className="mt-0.5 text-xs text-muted">Dados fictícios, que voltam ao estado inicial toda madrugada.</p>
       <div className="mt-3 grid gap-2">
         {DEMO_ACCOUNTS.map((a) => (
           <button
             key={a.email}
             disabled={busy}
             onClick={() => onPick(a.email)}
-            className="rounded-lg border border-stone-200 px-3 py-2 text-left text-sm hover:border-brand-500 hover:bg-brand-50 disabled:opacity-50"
+            className="rounded-lg border border-border px-3 py-2 text-left text-sm hover:border-primary hover:bg-primary-soft disabled:opacity-50"
           >
-            <span className="font-medium text-stone-900">{a.name}</span> <span className="text-stone-500">· {a.role}</span>
-            <span className="block text-xs text-stone-500">Vê {a.sees}</span>
+            <span className="font-medium text-foreground">{a.name}</span> <span className="text-muted">· {a.role}</span>
+            <span className="block text-xs text-muted">Vê {a.sees}</span>
           </button>
         ))}
       </div>
@@ -76,8 +76,8 @@ export function SignIn() {
         </Button>
       </form>
       {DEMO && <DemoAccounts busy={signIn.isPending} onPick={(email) => signIn.mutate({ email, password: DEMO_PASSWORD })} />}
-      <p className="mt-6 text-center text-sm text-stone-500">
-        Nova clínica? <Link className="font-medium text-brand-700 hover:underline" to="/criar-clinica">Crie sua conta</Link>
+      <p className="mt-6 text-center text-sm text-muted">
+        Nova clínica? <Link className="font-medium text-primary hover:underline" to="/criar-clinica">Crie sua conta</Link>
       </p>
     </AuthShell>
   );
@@ -107,8 +107,8 @@ export function SignUp() {
           Criar clínica
         </Button>
       </form>
-      <p className="mt-6 text-center text-sm text-stone-500">
-        Já tem conta? <Link className="font-medium text-brand-700 hover:underline" to="/entrar">Entrar</Link>
+      <p className="mt-6 text-center text-sm text-muted">
+        Já tem conta? <Link className="font-medium text-primary hover:underline" to="/entrar">Entrar</Link>
       </p>
     </AuthShell>
   );

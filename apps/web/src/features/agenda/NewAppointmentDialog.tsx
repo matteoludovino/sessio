@@ -102,7 +102,7 @@ function NewAppointmentForm({ startsAt, psychologistId, roomId: roomFilter, onCl
           </Select>
         )}
       </Field>
-      {patient && user.role !== 'psychologist' && <p className="-mt-2 text-xs text-stone-500">Com {psychologistName(patient.psychologistId)}, psicóloga(o) responsável.</p>}
+      {patient && user.role !== 'psychologist' && <p className="-mt-2 text-xs text-muted">Com {psychologistName(patient.psychologistId)}, psicóloga(o) responsável.</p>}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Tipo de sessão">
