@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { CalendarDays, Clock, LogOut, type LucideIcon, Send, Settings, ShieldCheck, Users, UsersRound } from 'lucide-react';
+import { CalendarDays, Clock, LogOut, type LucideIcon, Menu, Send, Settings, ShieldCheck, Users, UsersRound, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { api } from '../lib/api';
 import { ROLE_LABEL } from '../lib/format';
@@ -32,12 +33,113 @@ const sidebarButton =
 const sidebarTextButton =
   'flex items-center gap-2 whitespace-nowrap rounded-sm px-2 py-2 text-xs font-medium text-sidebar-muted transition hover:bg-sidebar-active hover:text-sidebar-foreground focus-visible:outline-2 focus-visible:outline-ring';
 
+type NavItem = (typeof NAV)[number];
+
+/** Navigation and the signed-in user, shared by the desktop sidebar and the mobile drawer. */
+function SidebarBody({ items, onSignOut }: { items: NavItem[]; onSignOut: () => void }) {
+  const { user } = useSession();
+  return (
+    <>
+      <nav aria-label="Navegação principal" className="mt-8 flex flex-1 flex-col gap-1">
+        {items.map(({ to, label, icon: Icon }) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) =>
+              `flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-ring ${
+                isActive ? 'bg-sidebar-active text-sidebar-foreground' : 'text-sidebar-muted hover:bg-sidebar-active/60 hover:text-sidebar-foreground'
+              }`
+            }
+          >
+            <Icon className="size-4.5 shrink-0" aria-hidden />
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="border-t border-sidebar-border px-2 pt-4">
+        <div className="flex items-center gap-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sidebar-active text-xs font-semibold" aria-hidden>
+            {initials(user.name)}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-medium">{user.name}</p>
+            <p className="truncate text-xs text-sidebar-muted">{ROLE_LABEL[user.role]}</p>
+          </div>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-1">
+          <ThemeToggle showLabel className={sidebarTextButton} />
+          <button type="button" onClick={onSignOut} className={sidebarTextButton}>
+            <LogOut className="size-4 shrink-0" aria-hidden />
+            Sair
+          </button>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/**
+ * The mobile menu: the sidebar sliding in from the left. A native <dialog> gives focus trapping,
+ * Esc and a backdrop; a tap on the backdrop or a navigation closes it.
+ */
+function MobileDrawer({
+  open,
+  onClose,
+  onNavigate,
+  items,
+  onSignOut,
+}: {
+  open: boolean;
+  /** Esc, the close button or the backdrop. */
+  onClose: () => void;
+  /** A link was followed. */
+  onNavigate: () => void;
+  items: NavItem[];
+  onSignOut: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+  useEffect(() => onNavigate(), [pathname, onNavigate]);
+  return (
+    <dialog
+      ref={ref}
+      id="mobile-menu"
+      aria-label="Menu"
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+      className="drawer fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-72 max-w-[85vw] bg-sidebar p-0 text-sidebar-foreground backdrop:bg-charcoal/50 md:hidden"
+    >
+      <div className="flex h-full flex-col px-3 py-5">
+        <div className="flex items-center justify-between px-2">
+          <Logo variant="light" className="text-sidebar-foreground" />
+          <button type="button" onClick={onClose} aria-label="Fechar menu" className={sidebarButton}>
+            <X className="size-5" aria-hidden />
+          </button>
+        </div>
+        <SidebarBody items={items} onSignOut={onSignOut} />
+      </div>
+    </dialog>
+  );
+}
+
 export function Layout() {
   const { user } = useSession();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  // Dismissed by hand: focus goes back to the button that opened it.
+  const dismissMenu = useCallback(() => {
+    setMenuOpen(false);
+    menuButton.current?.focus();
+  }, []);
   const items = NAV.filter((item) => item.roles.includes(user.role));
-  const current = items.find((i) => pathname.startsWith(i.to))?.to ?? '';
   const client = useQueryClient();
   const signOut = useMutation({
     mutationFn: () => api.post('/auth/sign-out'),
@@ -52,64 +154,24 @@ export function Layout() {
         <div className="px-2">
           <Logo variant="light" className="text-sidebar-foreground" />
         </div>
-        <nav aria-label="Navegação principal" className="mt-8 flex flex-1 flex-col gap-1">
-          {items.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              className={({ isActive }) =>
-                `flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-ring ${
-                  isActive ? 'bg-sidebar-active text-sidebar-foreground' : 'text-sidebar-muted hover:bg-sidebar-active/60 hover:text-sidebar-foreground'
-                }`
-              }
-            >
-              <Icon className="size-4.5 shrink-0" aria-hidden />
-              {label}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="border-t border-sidebar-border px-2 pt-4">
-          <div className="flex items-center gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sidebar-active text-xs font-semibold" aria-hidden>
-              {initials(user.name)}
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-medium">{user.name}</p>
-              <p className="truncate text-xs text-sidebar-muted">{ROLE_LABEL[user.role]}</p>
-            </div>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-1">
-            <ThemeToggle showLabel className={sidebarTextButton} />
-            <button type="button" onClick={() => signOut.mutate()} className={sidebarTextButton}>
-              <LogOut className="size-4 shrink-0" aria-hidden />
-              Sair
-            </button>
-          </div>
-        </div>
+        <SidebarBody items={items} onSignOut={() => signOut.mutate()} />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center gap-3 bg-sidebar px-4 py-3 text-sidebar-foreground md:hidden">
+        <header className="sticky top-0 z-10 flex items-center justify-between bg-sidebar px-4 py-3 text-sidebar-foreground md:hidden">
           <Logo size="sm" variant="light" className="text-sidebar-foreground" />
-          <select
-            aria-label="Navegação"
-            className="ml-auto rounded-sm border border-sidebar-border bg-sidebar-active px-2 py-1.5 text-sm text-sidebar-foreground"
-            onChange={(e) => navigate(e.target.value)}
-            value={current}
+          <button
+            ref={menuButton}
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Abrir menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className={sidebarButton}
           >
-            <option value="" disabled>
-              Menu
-            </option>
-            {items.map((i) => (
-              <option key={i.to} value={i.to}>
-                {i.label}
-              </option>
-            ))}
-          </select>
-          <ThemeToggle className={sidebarButton} />
-          <button type="button" onClick={() => signOut.mutate()} aria-label="Sair" title="Sair" className={sidebarButton}>
-            <LogOut className="size-4 shrink-0" aria-hidden />
+            <Menu className="size-5" aria-hidden />
           </button>
         </header>
+        <MobileDrawer open={menuOpen} onClose={dismissMenu} onNavigate={closeMenu} items={items} onSignOut={() => signOut.mutate()} />
         <main className="flex-1 p-4 md:p-8">
           <Outlet />
         </main>

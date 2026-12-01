@@ -262,3 +262,11 @@ body {
 }
 .ev-busy-swatch { background: var(--ev-bg); box-shadow: inset 0 0 0 1px var(--ev-border); }
 .fc .fc-event.ev-busy { cursor: default; }
+
+/* The mobile drawer slides in from the left (skipped for people who prefer less motion). */
+@media (prefers-reduced-motion: no-preference) {
+  .drawer[open] { animation: drawer-in 0.2s ease-out; }
+  .drawer[open]::backdrop { animation: backdrop-in 0.2s ease-out; }
+}
+@keyframes drawer-in { from { transform: translateX(-100%); } }
+@keyframes backdrop-in { from { opacity: 0; } }
