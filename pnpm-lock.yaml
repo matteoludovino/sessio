@@ -116,6 +116,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@fontsource/poppins':
+        specifier: 5.3.0
+        version: 5.3.0
       '@fullcalendar/core':
         specifier: 6.1.22
         version: 6.1.22
@@ -683,6 +686,9 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource/poppins@5.3.0':
+    resolution: {integrity: sha512-cms1nM7U6SN8epIV1WMVOV8VsA645aSm3wHfzIQnkk188U341ThbJGSl2Sv54V29gnDbT2arMPfLzvVIIVCceQ==}
 
   '@fullcalendar/core@6.1.22':
     resolution: {integrity: sha512-ju5PJUE++zr8XXCGtlXlrodF6doUy9BDfzx+VmE0B+XDBM2A5cUi/aU3M1ANfw/StmKhwqew7Ps7bXMiv/JREg==}
@@ -3699,6 +3705,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource/poppins@5.3.0': {}
 
   '@fullcalendar/core@6.1.22':
     dependencies:
