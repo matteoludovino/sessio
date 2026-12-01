@@ -5,6 +5,7 @@ import { Alert, Button, Field, Textarea } from '../components/ui';
 import { api, ApiError } from '../lib/api';
 import { MODE_LABEL, STATUS_LABEL } from '../lib/format';
 import type { Mode, Status } from '../lib/types';
+import { LogoSymbol } from '../components/Logo';
 
 interface PublicSession {
   clinicName: string;
@@ -22,8 +23,12 @@ interface PublicSession {
 }
 
 const Shell = ({ children }: { children: ReactNode }) => (
-  <main className="flex min-h-screen items-start justify-center px-4 py-12 sm:items-center">
-    <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-sm">{children}</div>
+  <main className="flex min-h-screen flex-col items-center justify-start px-4 py-12 sm:justify-center">
+    <div className="w-full max-w-md rounded-lg border border-border bg-surface p-6 shadow-soft">{children}</div>
+    <p className="mt-6 flex items-center gap-1.5 text-xs text-muted">
+      <LogoSymbol className="size-4" />
+      Agendamento por Sessio
+    </p>
   </main>
 );
 
@@ -62,7 +67,7 @@ export function PublicSessionPage() {
     <Shell>
       <p className="text-sm font-medium text-primary">{s.clinicName}</p>
       <h1 className="mt-1 text-xl font-semibold text-foreground">Seu horário</h1>
-      <div className="mt-5 rounded-xl bg-surface-muted p-4">
+      <div className="mt-5 rounded-md border-l-3 border-primary bg-primary-soft p-4">
         <p className="text-lg font-semibold text-foreground first-letter:uppercase">{fmt({ weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <p className="text-foreground">
           {fmt({ hour: '2-digit', minute: '2-digit' })} às {end}
@@ -82,7 +87,7 @@ export function PublicSessionPage() {
       )}
       {act.isSuccess && (
         <div className="mt-4">
-          <Alert tone="success">{s.status === 'confirmed' ? 'Presença confirmada. Até lá!' : 'Cancelamento registrado. A clínica foi avisada.'}</Alert>
+          <Alert tone="success">{s.status === 'confirmed' ? 'Sessão confirmada com sucesso. Até lá!' : 'Seu cancelamento foi registrado. A clínica foi avisada.'}</Alert>
         </div>
       )}
 
