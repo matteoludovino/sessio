@@ -33,7 +33,7 @@ const sidebarTextButton =
   'flex items-center gap-2 whitespace-nowrap rounded-sm px-2 py-2 text-xs font-medium text-sidebar-muted transition hover:bg-sidebar-active hover:text-sidebar-foreground focus-visible:outline-2 focus-visible:outline-ring';
 
 export function Layout() {
-  const { user, clinic } = useSession();
+  const { user } = useSession();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const items = NAV.filter((item) => item.roles.includes(user.role));
@@ -51,7 +51,6 @@ export function Layout() {
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col bg-sidebar px-3 py-6 text-sidebar-foreground md:flex">
         <div className="px-2">
           <Logo variant="light" className="text-sidebar-foreground" />
-          <p className="mt-2 truncate text-xs text-sidebar-muted">{clinic.name}</p>
         </div>
         <nav aria-label="Navegação principal" className="mt-8 flex flex-1 flex-col gap-1">
           {items.map(({ to, label, icon: Icon }) => (
