@@ -24,6 +24,18 @@ The interface is in Brazilian Portuguese (the product is for Brazilian clinics);
 |---|---|---|
 | ![Every conflicting date of a series](docs/screenshots/series-conflicts.png) | ![Author-only clinical notes](docs/screenshots/clinical-record.png) | ![Confirm or cancel from the reminder](docs/screenshots/patient-link.png) |
 
+## Design
+
+A calm, modern identity for a clinical tool: sage greens for what matters, natural neutrals for room to breathe, [Poppins](https://fonts.google.com/specimen/Poppins) served by the app itself (no third-party font requests), and a symbol of two curves meeting to form an S, psychologist and patient ([docs/brand](docs/brand)).
+
+| Sign-in | Agenda, dark theme |
+|---|---|
+| ![Sign-in with the brand panel and one-click demo accounts](docs/screenshots/sign-in.png) | ![The weekly agenda in the dark theme](docs/screenshots/agenda-dark.png) |
+
+- **Tokens, not colours.** Components use semantic tokens (`bg-surface`, `text-muted`, `border-border`, `bg-primary`...) defined once in [`index.css`](apps/web/src/index.css); the dark theme is a second set of values, not a second set of classes. Session states (scheduled, confirmed, completed, no-show, cancelled, a colleague's "busy") each get a soft fill, a strong left border and readable text in both themes.
+- **Light or dark**, following the system until the user picks one in the sidebar; the choice is remembered and applied before the first paint, so a dark page never flashes white.
+- **Contrast is tested.** A web test reads the tokens from `index.css` and checks every text-on-background pair the components use against WCAG AA (4.5:1) in both themes.
+
 ## Architecture
 
 ```mermaid
@@ -50,7 +62,7 @@ flowchart LR
 ```
 
 - **API** (`apps/api`): NestJS 12, Drizzle ORM, PostgreSQL 16. Modules per domain: auth, staff, patients, rooms, session types, availability, appointments (single and series), notifications (outbox, reminders, signed links), public patient page, notes, audit, jobs, demo.
-- **Web** (`apps/web`): React 19, Vite, TanStack Query, React Router, FullCalendar (MIT plugins) with Luxon for the clinic's timezone, Tailwind CSS. The calendar route is lazy-loaded.
+- **Web** (`apps/web`): React 19, Vite, TanStack Query, React Router, FullCalendar (MIT plugins) with Luxon for the clinic's timezone, Tailwind CSS v4 on design tokens (light and dark), Lucide icons. The calendar route is lazy-loaded.
 - **E-mail**: a transactional outbox in PostgreSQL. Messages are written in the same transaction as the change that causes them, then published with retries. Transports: SMTP (Mailpit in development), Resend, or log-only.
 - **Periodic work** (series horizon, reminders, outbox drain): in-process every 5 minutes while the API is awake, and hourly from GitHub Actions, since free hosting sleeps. Every step is idempotent.
 
@@ -69,7 +81,7 @@ Each one is an ADR in [`docs/adr`](docs/adr):
 
 ## Tests
 
-28 unit tests (pure rules: lifecycle, timezone math, series dates, cipher) and 112 end-to-end tests against a **real PostgreSQL** started by Testcontainers, because exclusion constraints and row locks don't exist in mocks. Among them:
+34 unit tests (pure rules: lifecycle, timezone math, series dates, cipher) and 112 end-to-end tests against a **real PostgreSQL** started by Testcontainers, because exclusion constraints and row locks don't exist in mocks. Among them:
 
 - 20 simultaneous bookings of one slot: exactly one wins, and the database refuses an overlap even when the API is bypassed.
 - Psychologist, room and patient conflicts, including the buffer; working hours and time off; invalid transitions; late cancellation.
@@ -78,9 +90,12 @@ Each one is an ADR in [`docs/adr`](docs/adr):
 - Notes: owner and reception get 403, a colleague gets 404, both attempts audited; a tampered or copied ciphertext is never served.
 - IDOR: another clinic's staff, patients, rooms, sessions and notes are always a 404.
 
+The web app adds 50 tests: WCAG AA contrast for every text/background token pair, in the light and the dark theme.
+
 ```bash
 pnpm --filter @sessio/api test       # unit
 pnpm --filter @sessio/api test:e2e   # end to end (needs Docker)
+pnpm --filter @sessio/web test       # theme contrast
 ```
 
 CI runs lint, typecheck, both suites, the web build and the Docker image build on every push.
