@@ -46,7 +46,7 @@ export function AuditPage() {
                   <td className="px-5 py-3">{ACTION[e.action] ?? e.action}</td>
                   <td className="px-5 py-3 text-muted">{patientName(e.patientId)}</td>
                   <td className="px-5 py-3">
-                    <Badge color={e.outcome === 'allowed' ? '#2f766c' : '#b91c1c'}>{e.outcome === 'allowed' ? 'Permitido' : 'Negado'}</Badge>
+                    <Badge color={e.outcome === 'allowed' ? 'var(--status-confirmed-border)' : 'var(--danger)'}>{e.outcome === 'allowed' ? 'Permitido' : 'Negado'}</Badge>
                   </td>
                 </tr>
               ))}

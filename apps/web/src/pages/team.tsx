@@ -63,7 +63,7 @@ export function TeamPage() {
                 </td>
                 <td className="px-5 py-3">
                   <div className="flex items-center gap-3">
-                    <Badge color={m.active ? '#2f766c' : '#a8a29e'}>{m.active ? 'Ativo' : 'Desativado'}</Badge>
+                    <Badge color={m.active ? 'var(--status-confirmed-border)' : 'var(--subtle)'}>{m.active ? 'Ativo' : 'Desativado'}</Badge>
                     {owner && m.id !== user.id && (
                       <Button variant={m.active ? 'ghost' : 'secondary'} className="py-1 text-xs" onClick={() => update.mutate({ id: m.id, active: !m.active })}>
                         {m.active ? 'Desativar' : 'Reativar'}

@@ -8,7 +8,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Alert, Button, ConflictList, Dialog, PageHeader, Select } from '../../components/ui';
 import { api, ApiError, qs } from '../../lib/api';
-import { MODE_LABEL, STATUS_COLOR, STATUS_LABEL, formatDateTime } from '../../lib/format';
+import { MODE_LABEL, STATUS_CLASS, STATUS_COLOR, STATUS_LABEL, formatDateTime } from '../../lib/format';
 import { usePsychologists, useRooms } from '../../lib/queries';
 import { useSession } from '../../lib/session';
 import { isFuture } from '../../lib/time';
@@ -63,9 +63,8 @@ export function AgendaPage() {
           start: e.startsAt,
           end: e.endsAt,
           title: e.restricted ? 'Ocupado' : (e.patientName ?? ''),
-          backgroundColor: e.restricted ? '#e7e5e4' : STATUS_COLOR[e.status],
-          borderColor: e.restricted ? '#d6d3d1' : STATUS_COLOR[e.status],
-          textColor: e.restricted || CANCELLED.includes(e.status) ? '#44403c' : '#fff',
+          // Colours come from the theme (index.css), so they follow light and dark.
+          classNames: ['ev', e.restricted ? 'ev-busy' : STATUS_CLASS[e.status]],
           // Only someone who may manage the session, before it starts, can drag it.
           editable: !e.restricted && ACTIVE.includes(e.status) && isFuture(e.startsAt),
           extendedProps: { entry: e },
@@ -152,7 +151,7 @@ export function AgendaPage() {
         </div>
       )}
 
-      <div className="rounded-2xl border border-border bg-surface p-3 shadow-xs md:p-4">
+      <div className="rounded-lg border border-border bg-surface p-3 shadow-soft md:p-4">
         <FullCalendar
           plugins={[timeGridPlugin, interactionPlugin, luxonPlugin]}
           locale={ptBr}
@@ -238,11 +237,11 @@ function EventBody({ arg }: { arg: EventContentArg }) {
   const entry = arg.event.extendedProps.entry as CalendarEntry;
   const cancelled = CANCELLED.includes(entry.status);
   return (
-    <div className={`overflow-hidden leading-tight ${cancelled ? 'line-through opacity-80' : ''}`}>
-      <div className="text-[0.7rem] opacity-90">{arg.timeText}</div>
-      <div className="truncate font-medium">{arg.event.title}</div>
+    <div className={`overflow-hidden leading-tight ${cancelled ? 'line-through' : ''}`}>
+      <div className="text-[0.7rem] font-medium tabular-nums">{arg.timeText}</div>
+      <div className="truncate font-semibold">{arg.event.title}</div>
       {!entry.restricted && (
-        <div className="truncate text-[0.7rem] opacity-90">
+        <div className="truncate text-[0.7rem] opacity-85">
           {entry.psychologistName} · {entry.mode === 'online' ? MODE_LABEL.online : (entry.roomName ?? '')}
         </div>
       )}
@@ -256,12 +255,12 @@ function Legend() {
     <div className="ml-auto hidden flex-wrap gap-3 text-xs text-muted lg:flex">
       {items.map((s) => (
         <span key={s} className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-sm" style={{ background: STATUS_COLOR[s] }} />
+          <span className="size-2.5 rounded-full" style={{ background: STATUS_COLOR[s] }} />
           {STATUS_LABEL[s]}
         </span>
       ))}
       <span className="flex items-center gap-1.5">
-        <span className="size-2.5 rounded-sm bg-border-strong" />
+        <span className="ev-busy-swatch size-2.5 rounded-full" />
         Ocupado (colega)
       </span>
     </div>

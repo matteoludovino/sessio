@@ -203,13 +203,62 @@ body {
   --fc-border-color: var(--border);
   --fc-page-bg-color: var(--surface);
   --fc-neutral-bg-color: var(--surface-muted);
-  --fc-today-bg-color: color-mix(in srgb, var(--primary-soft) 60%, transparent);
+  --fc-today-bg-color: color-mix(in srgb, var(--primary-soft) 55%, transparent);
   --fc-now-indicator-color: var(--primary);
   font-size: 0.85rem;
 }
-.fc .fc-toolbar-title { font-size: 1.05rem; font-weight: 600; }
-.fc .fc-button { background: var(--surface); color: var(--foreground); border-color: var(--border-strong); text-transform: capitalize; }
-.fc .fc-button:hover, .fc .fc-button-active { background: var(--surface-muted) !important; color: var(--foreground) !important; }
+.fc .fc-toolbar-title { font-size: 1.05rem; font-weight: 600; color: var(--foreground); }
+.fc .fc-button {
+  background: var(--surface);
+  color: var(--foreground);
+  border-color: var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: none !important;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+.fc .fc-button:hover { background: var(--surface-muted); color: var(--foreground); }
+.fc .fc-button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+.fc .fc-today-button:disabled { background: var(--primary-soft); border-color: var(--primary-soft); color: var(--primary-soft-foreground); opacity: 1; }
+.fc .fc-col-header-cell-cushion { padding: 8px 4px; font-weight: 500; color: var(--foreground); text-transform: lowercase; }
+.fc .fc-day-today .fc-col-header-cell-cushion { color: var(--primary); font-weight: 600; }
+.fc .fc-timegrid-slot-label-cushion { color: var(--muted); font-size: 0.75rem; }
 .fc .fc-timegrid-slot { height: 2.1rem; }
-.fc-event { cursor: pointer; border-radius: 6px; padding: 1px 3px; }
 .fc .fc-non-business { background: var(--surface-muted); }
+.fc .fc-highlight { background: color-mix(in srgb, var(--primary) 18%, transparent); }
+
+/* Sessions: a soft fill in the state's colour, a strong left border, dark readable text. */
+.fc .fc-event.ev {
+  background: var(--ev-bg);
+  border: 0;
+  border-left: 3px solid var(--ev-border);
+  border-radius: 6px;
+  padding: 2px 5px;
+  cursor: pointer;
+  box-shadow: none;
+  transition: box-shadow 0.15s;
+}
+.fc .fc-event.ev .fc-event-main { color: var(--ev-fg); }
+.fc .fc-event.ev:hover { box-shadow: var(--shadow-soft); }
+.fc .fc-timegrid-event-harness-inset .fc-event.ev { box-shadow: 0 0 0 1px var(--surface); }
+.ev-scheduled { --ev-bg: var(--status-scheduled-bg); --ev-border: var(--status-scheduled-border); --ev-fg: var(--status-scheduled-fg); }
+.ev-confirmed { --ev-bg: var(--status-confirmed-bg); --ev-border: var(--status-confirmed-border); --ev-fg: var(--status-confirmed-fg); }
+.ev-completed { --ev-bg: var(--status-completed-bg); --ev-border: var(--status-completed-border); --ev-fg: var(--status-completed-fg); }
+.ev-no-show { --ev-bg: var(--status-no-show-bg); --ev-border: var(--status-no-show-border); --ev-fg: var(--status-no-show-fg); }
+.ev-cancelled { --ev-bg: var(--status-cancelled-bg); --ev-border: var(--status-cancelled-border); --ev-fg: var(--status-cancelled-fg); }
+.ev-late-cancelled { --ev-bg: var(--status-late-cancelled-bg); --ev-border: var(--status-late-cancelled-border); --ev-fg: var(--status-late-cancelled-fg); }
+/* A colleague's session: only "busy", light grey with soft stripes, not clickable. */
+.ev-busy,
+.ev-busy-swatch {
+  --ev-bg: repeating-linear-gradient(135deg, var(--status-busy-bg) 0 6px, color-mix(in srgb, var(--status-busy-border) 45%, var(--status-busy-bg)) 6px 7px);
+  --ev-border: var(--status-busy-border);
+  --ev-fg: var(--status-busy-fg);
+}
+.ev-busy-swatch { background: var(--ev-bg); box-shadow: inset 0 0 0 1px var(--ev-border); }
+.fc .fc-event.ev-busy { cursor: default; }
