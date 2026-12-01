@@ -15,6 +15,7 @@ import { isFuture } from '../../lib/time';
 import type { CalendarEntry, Status, WorkingRange } from '../../lib/types';
 import { AppointmentDialog } from './AppointmentDialog';
 import { NewAppointmentDialog } from './NewAppointmentDialog';
+import { CalendarCheck } from 'lucide-react';
 
 /** Phones get one day at a time: seven columns don't fit. */
 const narrow = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
@@ -144,6 +145,12 @@ export function AgendaPage() {
             </span>
           </Alert>
         </div>
+      )}
+      {entries.isSuccess && events.length === 0 && (
+        <p className="mb-4 flex items-center gap-2 rounded-md bg-primary-soft px-4 py-3 text-sm text-primary-soft-foreground">
+          <CalendarCheck className="size-4 shrink-0" aria-hidden />
+          Sua agenda está livre por aqui. Clique num horário para marcar uma sessão.
+        </p>
       )}
       {entries.error && (
         <div className="mb-4">

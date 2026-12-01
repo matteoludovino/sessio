@@ -21,7 +21,7 @@ interface Props {
 
 export function NewAppointmentDialog({ open, onClose, ...props }: Props) {
   return (
-    <Dialog open={open} onClose={onClose} title="Nova sessão" wide>
+    <Dialog open={open} onClose={onClose} title="Vamos agendar uma sessão?" wide>
       <NewAppointmentForm {...props} onClose={onClose} />
     </Dialog>
   );

@@ -48,11 +48,11 @@ function Panel({ entry, onDone }: { entry: CalendarEntry; onDone: (message: stri
     onSuccess: (_, kind) =>
       onDone(
         {
-          confirm: 'Presença confirmada.',
+          confirm: 'Sessão confirmada com sucesso.',
           complete: 'Atendimento registrado.',
           'no-show': 'Falta registrada.',
           reschedule: 'Sessão remarcada. O paciente precisa confirmar o novo horário.',
-          cancel: late ? 'Sessão cancelada fora do prazo (cobrável pela política da clínica).' : 'Sessão cancelada.',
+          cancel: late ? 'Cancelamento registrado, fora do prazo (cobrável pela política da clínica).' : 'Cancelamento registrado.',
         }[kind],
       ),
   });

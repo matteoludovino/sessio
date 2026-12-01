@@ -8,6 +8,7 @@ import { usePatients, usePsychologists } from '../lib/queries';
 import { useSession } from '../lib/session';
 import { daysFromNow } from '../lib/time';
 import type { CalendarEntry, Note, Patient } from '../lib/types';
+import { LockKeyhole } from 'lucide-react';
 
 /** Empty inputs are "no value", not empty strings. */
 const patientBody = (form: HTMLFormElement) => {
@@ -220,7 +221,10 @@ function Notes({ patientId, sessions }: { patientId: string; sessions: CalendarE
 
   return (
     <Card>
-      <h2 className="font-semibold text-foreground">Prontuário</h2>
+      <h2 className="flex items-center gap-2 font-semibold text-foreground">
+        <LockKeyhole className="size-4 text-primary" aria-hidden />
+        Prontuário · Seus registros, protegidos.
+      </h2>
       <p className="mt-1 text-xs text-muted">Cifrado no banco e visível só para você. Registros não são editados nem apagados: correções entram como adendo.</p>
       <form
         key={saved}
