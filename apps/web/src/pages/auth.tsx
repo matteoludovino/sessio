@@ -4,19 +4,62 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { Alert, Button, Field, Input } from '../components/ui';
 import { api, ApiError } from '../lib/api';
 import { useRefreshSession } from '../lib/session';
+import { BellRing, CalendarDays, LockKeyhole, type LucideIcon, Repeat, ShieldCheck } from 'lucide-react';
 import { Logo } from '../components/Logo';
+import { ThemeToggle } from '../components/ThemeToggle';
 
+/** What the product does, each line backed by the code (see the README and docs/adr). */
+const HIGHLIGHTS: { icon: LucideIcon; text: string }[] = [
+  { icon: CalendarDays, text: 'Agenda por psicóloga(o) e por sala' },
+  { icon: Repeat, text: 'Sessões recorrentes, semanais ou quinzenais' },
+  { icon: BellRing, text: 'Lembretes com confirmação pelo paciente' },
+  { icon: LockKeyhole, text: 'Prontuário cifrado (AES-256-GCM), visível só para quem escreveu' },
+  { icon: ShieldCheck, text: 'Conflitos de horário barrados pelo próprio banco de dados' },
+];
+
+/** Sign-in, sign-up and invitations: the brand on the left (large screens), the form on the right. */
 function AuthShell({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 py-12">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 text-center">
-          <Logo size="lg" className="text-primary-hover dark:text-foreground" />
-          <h1 className="mt-4 text-xl font-semibold text-foreground">{title}</h1>
-          {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
+    <main className="grid min-h-screen lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <section className="relative hidden overflow-hidden bg-sidebar p-12 text-sidebar-foreground lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+        {/* Soft curves in the background, echoing the symbol. */}
+        <div aria-hidden className="pointer-events-none absolute -right-32 -bottom-40 size-[34rem] rounded-full bg-sage/25 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -top-24 -left-24 size-80 rounded-full bg-mint/10 blur-3xl" />
+        <Logo variant="light" size="lg" className="relative text-sidebar-foreground" />
+        <p className="relative mt-2 text-sm text-sidebar-muted">Agende. Cuide. Acompanhe.</p>
+        <div className="relative my-auto max-w-md py-8">
+          <h2 className="text-3xl leading-tight font-semibold">
+            Mais tempo para o que realmente importa: <span className="text-mint">o cuidado.</span>
+          </h2>
+          <p className="mt-3 text-sidebar-muted">Tecnologia e organização para uma rotina clínica mais tranquila.</p>
+          <ul className="mt-8 space-y-2.5">
+            {HIGHLIGHTS.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-3 text-sm">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-sidebar-active text-mint">
+                  <Icon className="size-4.5" aria-hidden />
+                </span>
+                {text}
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="rounded-2xl border border-border bg-surface p-6 shadow-sm">{children}</div>
-      </div>
+      </section>
+      <section className="flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-sm">
+          <div className="mb-8">
+            <Logo size="md" className="text-primary-hover lg:hidden dark:text-foreground" />
+            <h1 className="mt-6 text-2xl font-semibold text-foreground lg:mt-0">{title}</h1>
+            {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
+          </div>
+          <div className="rounded-lg border border-border bg-surface p-6 shadow-soft">{children}</div>
+          <div className="mt-6 flex justify-center">
+            <ThemeToggle
+              showLabel
+              className="flex items-center gap-2 rounded-sm px-3 py-1.5 text-xs font-medium text-muted transition hover:bg-surface-muted hover:text-foreground"
+            />
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
@@ -42,7 +85,7 @@ function DemoAccounts({ busy, onPick }: { busy: boolean; onPick: (email: string)
             key={a.email}
             disabled={busy}
             onClick={() => onPick(a.email)}
-            className="rounded-lg border border-border px-3 py-2 text-left text-sm hover:border-primary hover:bg-primary-soft disabled:opacity-50"
+            className="rounded-sm border border-border px-3 py-2.5 text-left text-sm transition hover:border-primary hover:bg-primary-soft disabled:opacity-50"
           >
             <span className="font-medium text-foreground">{a.name}</span> <span className="text-muted">· {a.role}</span>
             <span className="block text-xs text-muted">Vê {a.sees}</span>
@@ -67,7 +110,7 @@ export function SignIn() {
     },
   });
   return (
-    <AuthShell title="Entrar" subtitle="Agenda e prontuário da sua clínica">
+    <AuthShell title="Bem-vindo ao seu espaço" subtitle="Entre para ver a agenda da sua clínica.">
       <form className="space-y-4" onSubmit={(e) => (e.preventDefault(), signIn.mutate(formData(e)))}>
         <Field label="E-mail">{(id) => <Input id={id} name="email" type="email" autoComplete="email" required />}</Field>
         <Field label="Senha">{(id) => <Input id={id} name="password" type="password" autoComplete="current-password" required />}</Field>
