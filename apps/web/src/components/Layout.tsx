@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { api } from '../lib/api';
 import { ROLE_LABEL } from '../lib/format';
 import { useSession } from '../lib/session';
+import { Logo } from './Logo';
 import type { Role } from '../lib/types';
 
 const NAV: { to: string; label: string; roles: Role[] }[] = [
@@ -31,7 +32,7 @@ export function Layout() {
   return (
     <div className="flex min-h-screen">
       <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-surface px-4 py-6 md:flex">
-        <p className="px-2 text-xl font-bold tracking-tight text-primary">Sessio</p>
+        <Logo className="px-1 text-primary-hover dark:text-foreground" />
         <p className="mt-1 truncate px-2 text-xs text-muted">{clinic.name}</p>
         <nav className="mt-8 flex flex-1 flex-col gap-1">
           {NAV.filter((item) => item.roles.includes(user.role)).map((item) => (
@@ -56,7 +57,7 @@ export function Layout() {
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between border-b border-border bg-surface px-4 py-3 md:hidden">
-          <span className="font-bold text-primary">Sessio</span>
+          <Logo size="sm" className="text-primary-hover dark:text-foreground" />
           <select aria-label="Navegação" className="rounded border border-border-strong px-2 py-1 text-sm" onChange={(e) => navigate(e.target.value)} value={current}>
             <option value="" disabled>
               Menu

@@ -4,13 +4,14 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { Alert, Button, Field, Input } from '../components/ui';
 import { api, ApiError } from '../lib/api';
 import { useRefreshSession } from '../lib/session';
+import { Logo } from '../components/Logo';
 
 function AuthShell({ title, subtitle, children }: { title: string; subtitle?: string; children: ReactNode }) {
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
-          <p className="text-2xl font-bold tracking-tight text-primary">Sessio</p>
+          <Logo size="lg" className="text-primary-hover dark:text-foreground" />
           <h1 className="mt-4 text-xl font-semibold text-foreground">{title}</h1>
           {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
         </div>
