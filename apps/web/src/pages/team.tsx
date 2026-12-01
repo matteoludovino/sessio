@@ -32,7 +32,7 @@ export function TeamPage() {
       )}
       <Card className="overflow-x-auto p-0">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-border text-xs uppercase tracking-wide text-muted">
+          <thead className="border-b border-border bg-surface-muted/60 text-xs uppercase tracking-wide text-muted">
             <tr>
               <th className="px-5 py-3 font-medium">Nome</th>
               <th className="px-5 py-3 font-medium">Papel</th>

@@ -1,3 +1,4 @@
+import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react';
 import { type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes, useEffect, useId, useRef } from 'react';
 import type { Conflict } from '../lib/api';
 
@@ -11,11 +12,11 @@ export function Button({ variant = 'primary', busy, className, children, disable
       {...props}
       disabled={disabled || busy}
       className={cx(
-        'inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50',
-        variant === 'primary' && 'bg-primary text-primary-foreground hover:bg-primary-hover',
+        'inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50',
+        variant === 'primary' && 'bg-primary text-primary-foreground shadow-soft hover:bg-primary-hover',
         variant === 'secondary' && 'border border-border-strong bg-surface text-foreground hover:bg-surface-muted',
         variant === 'danger' && 'border border-danger-border bg-surface text-danger hover:bg-danger-soft',
-        variant === 'ghost' && 'text-muted hover:bg-surface-muted',
+        variant === 'ghost' && 'text-muted hover:bg-surface-muted hover:text-foreground',
         className,
       )}
     >
@@ -24,7 +25,9 @@ export function Button({ variant = 'primary', busy, className, children, disable
   );
 }
 
-const control = 'rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm shadow-xs focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:bg-surface-muted';
+// Inputs: neutral fill, a green focus.
+const control =
+  'rounded-sm border border-border bg-surface-muted px-3 py-2.5 text-sm text-foreground transition placeholder:text-subtle focus:border-primary focus:bg-surface focus:outline-none focus:ring-3 focus:ring-ring/35 disabled:opacity-60';
 
 /** A labelled control: the label is tied to the input by id (clickable, read by screen readers). */
 export function Field({ label, hint, children }: { label: string; hint?: string; children: (id: string) => ReactNode }) {
@@ -60,14 +63,17 @@ export function Dialog({ open, onClose, title, children, wide }: { open: boolean
     <dialog
       ref={ref}
       onClose={onClose}
-      className={cx('m-auto w-full rounded-2xl p-0 shadow-xl backdrop:bg-charcoal/50', wide ? 'max-w-2xl' : 'max-w-lg')}
+      className={cx(
+        'm-auto w-full rounded-lg border border-border bg-surface p-0 text-foreground shadow-overlay backdrop:bg-charcoal/45 backdrop:backdrop-blur-[2px]',
+        wide ? 'max-w-2xl' : 'max-w-lg',
+      )}
     >
       {open && (
         <div className="p-6">
           <div className="mb-4 flex items-start justify-between gap-4">
             <h2 className="text-lg font-semibold text-foreground">{title}</h2>
-            <button onClick={onClose} className="rounded p-1 text-subtle hover:bg-surface-muted hover:text-foreground" aria-label="Fechar">
-              ✕
+            <button onClick={onClose} className="rounded-sm p-1.5 text-muted transition hover:bg-surface-muted hover:text-foreground" aria-label="Fechar">
+              <X className="size-4" aria-hidden />
             </button>
           </div>
           {children}
@@ -77,19 +83,23 @@ export function Dialog({ open, onClose, title, children, wide }: { open: boolean
   );
 }
 
+const ALERT_ICON = { error: CircleAlert, warning: TriangleAlert, info: Info, success: CircleCheck };
+
 export function Alert({ tone = 'error', children }: { tone?: 'error' | 'warning' | 'info' | 'success'; children: ReactNode }) {
+  const Icon = ALERT_ICON[tone];
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
       className={cx(
-        'rounded-lg border px-3 py-2 text-sm',
+        'flex gap-2.5 rounded-sm border px-3 py-2.5 text-sm',
         tone === 'error' && 'border-danger-border bg-danger-soft text-danger',
         tone === 'warning' && 'border-warning-border bg-warning-soft text-warning',
         tone === 'info' && 'border-info-border bg-info-soft text-info',
         tone === 'success' && 'border-success-border bg-success-soft text-success',
       )}
     >
-      {children}
+      <Icon className="mt-0.5 size-4 shrink-0" aria-hidden />
+      <div className="min-w-0 flex-1">{children}</div>
     </div>
   );
 }
@@ -132,12 +142,12 @@ export function PageHeader({ title, description, actions }: { title: string; des
 }
 
 export const Card = ({ children, className }: { children: ReactNode; className?: string }) => (
-  <div className={cx('rounded-2xl border border-border bg-surface p-5 shadow-xs', className)}>{children}</div>
+  <div className={cx('rounded-lg border border-border bg-surface p-5 shadow-soft', className)}>{children}</div>
 );
 
 export function Badge({ children, color }: { children: ReactNode; color?: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-muted px-2 py-0.5 text-xs font-medium text-foreground">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-muted px-2.5 py-0.5 text-xs font-medium text-foreground">
       {color && <span className="size-2 rounded-full" style={{ background: color }} />}
       {children}
     </span>
